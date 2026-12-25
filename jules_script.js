@@ -10,7 +10,7 @@
     "You deserve all the love, happiness, and success in the world.😊",
     "I am always here for you.😊",
     "Finding you was the best thing to happen to me this year.🥹",
-    "Merry Christmas, Jules.❤️",
+    "Merry Christmas Jules, I love you.❤️",
   ];
   
   /* Grab the pieces of the page we need to talk to */
