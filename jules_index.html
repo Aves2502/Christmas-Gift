@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merry Christmas, Jules 🎄</title>
+
+    <!-- Google Fonts: Great Vibes (fancy script) + Nunito (clean body text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Our own styles -->
+    <link rel="stylesheet" href="jules_styles.css" />
+  </head>
+  <body>
+    <div class="snow" aria-hidden="true"></div>
+    <main class="page">
+      <header class="intro">
+        <h1>Merry Christmas, Jules 🎄🙂</h1>
+        <p class="subtitle">Tap the little envelopes on the tree to open your notes.</p>
+      </header>
+      <section class="tree-scene" aria-label="Christmas tree for Jules">
+        <div class="tree">
+          <div class="tree-topper">
+            <div class="heart" aria-hidden="true"></div>
+            <span class="name">Jules</span>
+          </div>
+          
+          <div class="branch branch-1" aria-hidden="true"></div>
+          <div class="branch branch-2" aria-hidden="true"></div>
+          <div class="branch branch-3" aria-hidden="true"></div>
+          <div class="branch branch-4" aria-hidden="true"></div>
+          <div class="trunk" aria-hidden="true"></div>
+          <div class="tree-base" aria-hidden="true"></div>
+
+          <div class="tree-decorations">
+            <span class="ornament red" style="--x: 42%; --y: 18%"></span>
+            <span class="ornament gold" style="--x: 58%; --y: 22%"></span>
+            <span class="ornament pink" style="--x: 30%; --y: 32%"></span>
+            <span class="ornament blue" style="--x: 68%; --y: 34%"></span>
+            <span class="ornament red" style="--x: 48%; --y: 38%"></span>
+            <span class="ornament gold" style="--x: 34%; --y: 48%"></span>
+            <span class="ornament pink" style="--x: 75%; --y: 50%"></span>
+            <span class="ornament blue" style="--x: 38%; --y: 54%"></span>
+            <span class="ornament red" style="--x: 60%; --y: 58%"></span>
+            <span class="ornament gold" style="--x: 18%; --y: 66%"></span>
+            <span class="ornament pink" style="--x: 82%; --y: 68%"></span>
+            <span class="ornament blue" style="--x: 45%; --y: 72%"></span>
+            <span class="ornament red" style="--x: 70%; --y: 74%"></span>
+            <span class="ornament gold" style="--x: 28%; --y: 78%"></span>
+
+            <button
+              class="envelope"
+              type="button"
+              data-letter="0"
+              aria-label="Open letter 1"
+              style="--x: 42%; --y: 28%"
+            >
+              <span class="envelope-flap"></span>
+              <span class="envelope-body"></span>
+              <span class="envelope-label">1</span>
+            </button>
+
+            <button
+              class="envelope"
+              type="button"
+              data-letter="1"
+              aria-label="Open letter 2"
+              style="--x: 62%; --y: 30%"
+            >
+              <span class="envelope-flap"></span>
+              <span class="envelope-body"></span>
+              <span class="envelope-label">2</span>
+            </button>
+
+            <button
+              class="envelope"
+              type="button"
+              data-letter="2"
+              aria-label="Open letter 3"
+              style="--x: 30%; --y: 58%"
+            >
+              <span class="envelope-flap"></span>
+              <span class="envelope-body"></span>
+              <span class="envelope-label">3</span>
+            </button>
+
+            <button
+              class="envelope"
+              type="button"
+              data-letter="3"
+              aria-label="Open letter 4"
+              style="--x: 67%; --y: 61%"
+            >
+              <span class="envelope-flap"></span>
+              <span class="envelope-body"></span>
+              <span class="envelope-label">4</span>
+            </button>
+
+            <button
+              class="envelope"
+              type="button"
+              data-letter="4"
+              aria-label="Open letter 5"
+              style="--x: 28%; --y: 86%"
+            >
+              <span class="envelope-flap"></span>
+              <span class="envelope-body"></span>
+              <span class="envelope-label">5</span>
+            </button>
+
+            <button
+              class="envelope"
+              type="button"
+              data-letter="5"
+              aria-label="Open letter 6"
+              style="--x: 72%; --y: 86%"
+            >
+              <span class="envelope-flap"></span>
+              <span class="envelope-body"></span>
+              <span class="envelope-label">6</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal" id="letter-modal" hidden>
+      <div class="modal-backdrop" data-close></div>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="letter-title">
+        <p class="modal-eyebrow" id="letter-title">A note for you</p>
+        <p class="modal-message" id="letter-message"></p>
+        <button class="modal-close" type="button" data-close>Close</button>
+      </div>
+    </div>
+
+    <!-- Load JavaScript last so the HTML above already exists when it runs -->
+    <script src="jules_script.js"></script>
+  </body>
+</html>

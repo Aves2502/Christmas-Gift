@@ -1,0 +1,623 @@
+/* Step 1 test: if the page turns dark green, the CSS file is connected */
+/* =========================================
+   CSS VARIABLES — colors & fonts
+   ========================================= */
+   :root {
+    --bg-deep: #0b1f17;
+    --bg-mid: #123526;
+    --pine: #1f6b45;
+    --pine-light: #2f8f5c;
+    --pine-dark: #145334;
+    --heart: #ff7eb3;
+    --heart-deep: #f2559a;
+    --jules-blue: #9fd8ff;
+    --snow: #f4fbff;
+    --cream: #fff8f0;
+    --gold: #f0c75e;
+    --ornament-red: #e85d5d;
+    --ornament-pink: #ff8fbf;
+    --ornament-blue: #7ec8ff;
+    --envelope: #f3e6d8;
+    --envelope-flap: #e8d4bf;
+    --ink: #2a1f18;
+    --font-display: "Great Vibes", cursive;
+    --font-body: "Nunito", sans-serif;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+  }
+  
+  body {
+    font-family: var(--font-body);
+    color: var(--cream);
+    background:
+      radial-gradient(ellipse at 50% 0%, #1a4a35 0%, transparent 55%),
+      linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-deep) 70%, #07140f 100%);
+    overflow-x: hidden;
+  }
+  
+  .snow {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background-image:
+      radial-gradient(2px 2px at 20px 30px, rgba(255, 255, 255, 0.9), transparent),
+      radial-gradient(2px 2px at 80px 120px, rgba(255, 255, 255, 0.7), transparent),
+      radial-gradient(1.5px 1.5px at 160px 60px, rgba(255, 255, 255, 0.8), transparent),
+      radial-gradient(2px 2px at 240px 180px, rgba(255, 255, 255, 0.6), transparent),
+      radial-gradient(1.5px 1.5px at 320px 90px, rgba(255, 255, 255, 0.85), transparent);
+    background-size: 380px 220px;
+    animation: snowfall 18s linear infinite;
+    opacity: 0.55;
+  }
+  
+  @keyframes snowfall {
+    from {
+      background-position: 0 0, 40px 20px, 80px 0, 120px 40px, 160px 10px;
+    }
+    to {
+      background-position: 0 220px, 40px 240px, 80px 220px, 120px 260px, 160px 230px;
+    }
+  }
+  
+  .page {
+    position: relative;
+    z-index: 1;
+    width: min(980px, 98vw);
+    margin: 0 auto;
+    padding: 2rem 0 3.5rem;
+  }
+  
+  /* =========================================
+     INTRO
+     ========================================= */
+  .intro {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.9s ease both;
+  }
+  
+  .eyebrow {
+    margin: 0 0 0.4rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    opacity: 0.75;
+  }
+  
+  .intro h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.8rem, 8vw, 4.4rem);
+    font-weight: 400;
+    color: var(--snow);
+    text-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  }
+  
+  .subtitle {
+    margin: 0.6rem 0 0;
+    font-size: 1.05rem;
+    opacity: 0.85;
+  }
+  
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* =========================================
+     CHRISTMAS TREE
+     ========================================= */
+  .tree-scene {
+    display: flex;
+    justify-content: center;
+    animation: fadeUp 1.1s ease 0.15s both;
+  }
+  
+  .tree {
+    position: relative;
+    width: min(720px, 96vw);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 0.5rem;
+  }
+  
+  .tree-topper {
+    position: relative;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    margin-bottom: -0.5rem;
+    animation: heartGlow 2.4s ease-in-out infinite;
+  }
+  
+  .heart {
+    width: 78px;
+    height: 78px;
+    background: linear-gradient(145deg, var(--heart), var(--heart-deep));
+    transform: rotate(-45deg);
+    border-radius: 10px 10px 5px 5px;
+    box-shadow: 0 0 28px rgba(255, 126, 179, 0.55);
+  }
+  
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 78px;
+    height: 78px;
+    background: inherit;
+    border-radius: 50%;
+  }
+  
+  .heart::before {
+    top: -39px;
+    left: 0;
+  }
+  
+  .heart::after {
+    top: 0;
+    left: 39px;
+  }
+  
+  .name {
+    position: absolute;
+    z-index: 2;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 2.6rem);
+    color: var(--jules-blue);
+    text-shadow:
+      0 1px 0 rgba(0, 0, 0, 0.25),
+      0 0 12px rgba(159, 216, 255, 0.65);
+    letter-spacing: 0.02em;
+    pointer-events: none;
+  }
+  
+  @keyframes heartGlow {
+    0%,
+    100% {
+      transform: scale(1);
+      filter: brightness(1);
+    }
+    50% {
+      transform: scale(1.06);
+      filter: brightness(1.12);
+    }
+  }
+  
+  .branch {
+    position: relative;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-color: transparent transparent var(--pine) transparent;
+    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.25));
+  }
+  
+  .branch-1 {
+    border-width: 0 110px 130px 110px;
+    margin-top: 0.25rem;
+    z-index: 4;
+  }
+  
+  .branch-2 {
+    border-width: 0 170px 160px 170px;
+    margin-top: -52px;
+    border-bottom-color: var(--pine-light);
+    z-index: 3;
+  }
+  
+  .branch-3 {
+    border-width: 0 240px 185px 240px;
+    margin-top: -68px;
+    z-index: 2;
+  }
+  
+  .branch-4 {
+    border-width: 0 320px 210px 320px;
+    margin-top: -78px;
+    border-bottom-color: var(--pine-dark);
+    z-index: 1;
+  }
+  
+  .trunk {
+    width: 58px;
+    height: 80px;
+    margin-top: -6px;
+    background: linear-gradient(90deg, #6b3e24, #8b5a33 50%, #5a321c);
+    border-radius: 6px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+  }
+  
+  .tree-base {
+    width: 280px;
+    height: 20px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    filter: blur(1px);
+  }
+  
+  /* =========================================
+     DECORATIONS OVERLAY (ornaments + envelopes)
+     Covers the green part of the tree so we can
+     place items with --x / --y percentages.
+     ========================================= */
+  .tree-decorations {
+    position: absolute;
+    /* Start below the heart, end above the trunk */
+    top: 12%;
+    left: 0;
+    width: 100%;
+    height: 74%;
+    z-index: 6;
+    pointer-events: none;
+  }
+  
+  /* =========================================
+     ORNAMENTS — scattered with --x and --y
+     ========================================= */
+  .ornament {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow:
+      inset -3px -3px 6px rgba(0, 0, 0, 0.25),
+      0 0 12px rgba(255, 255, 255, 0.25);
+    animation: twinkle 2.8s ease-in-out infinite;
+    pointer-events: none;
+  }
+  
+  .ornament::after {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    width: 3px;
+    height: 7px;
+    background: #d4af37;
+    transform: translateX(-50%);
+  }
+  
+  .ornament.red {
+    background: radial-gradient(circle at 30% 30%, #ff9a9a, var(--ornament-red));
+  }
+  
+  .ornament.pink {
+    background: radial-gradient(circle at 30% 30%, #ffd0e4, var(--ornament-pink));
+  }
+  
+  .ornament.blue {
+    background: radial-gradient(circle at 30% 30%, #c8e9ff, var(--ornament-blue));
+  }
+  
+  .ornament.gold {
+    background: radial-gradient(circle at 30% 30%, #ffe9a8, var(--gold));
+  }
+  
+  .ornament:nth-child(3n) {
+    animation-delay: 0.4s;
+  }
+  
+  .ornament:nth-child(3n + 1) {
+    animation-delay: 1s;
+  }
+  
+  .ornament:nth-child(3n + 2) {
+    animation-delay: 1.6s;
+  }
+  
+  @keyframes twinkle {
+    0%,
+    100% {
+      filter: brightness(1);
+    }
+    50% {
+      filter: brightness(1.3);
+    }
+  }
+  
+  /* =========================================
+     ENVELOPES ON THE TREE
+     Also use --x / --y. Smaller so they fit
+     between ornaments on the branches.
+     ========================================= */
+  .envelope {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: 78px;
+    height: 58px;
+    border: none;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    transform: translate(-50%, -50%);
+    transition: transform 0.25s ease;
+    pointer-events: auto;
+    z-index: 7;
+  }
+  
+  .envelope:hover,
+  .envelope:focus-visible {
+    transform: translate(-50%, -50%) scale(1.1);
+    outline: none;
+    z-index: 8;
+  }
+  
+  .envelope:focus-visible .envelope-body {
+    box-shadow: 0 0 0 3px rgba(159, 216, 255, 0.75);
+  }
+  
+  .envelope-body {
+    position: absolute;
+    inset: 16px 0 0;
+    background: linear-gradient(180deg, #fff6ec, var(--envelope));
+    border-radius: 4px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.35);
+  }
+  
+  .envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 39px 24px 39px;
+    border-color: transparent transparent var(--envelope-flap) transparent;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.12));
+    transform-origin: top center;
+    transition: transform 0.35s ease;
+    z-index: 2;
+  }
+  
+  .envelope:hover .envelope-flap,
+  .envelope.open .envelope-flap {
+    transform: rotateX(180deg) translateY(-1px);
+  }
+  
+  .envelope-label {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: 8px;
+    transform: translateX(-50%);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--heart);
+    color: white;
+    font-weight: 700;
+    font-size: 0.85rem;
+    box-shadow: 0 2px 6px rgba(242, 85, 154, 0.45);
+  }
+  
+  /* =========================================
+     LETTER POPUP
+     ========================================= */
+  .modal[hidden] {
+    display: none;
+  }
+  
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    padding: 1.25rem;
+  }
+  
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(4, 14, 10, 0.72);
+    backdrop-filter: blur(4px);
+  }
+  
+  .modal-card {
+    position: relative;
+    z-index: 1;
+    width: min(420px, 100%);
+    padding: 2rem 1.75rem 1.5rem;
+    border-radius: 18px;
+    background: linear-gradient(165deg, #fffaf3 0%, #f7ebdd 100%);
+    color: var(--ink);
+    text-align: center;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+    animation: letterOpen 0.4s ease;
+  }
+  
+  @keyframes letterOpen {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  
+  .modal-eyebrow {
+    margin: 0 0 0.75rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #9a6b7d;
+  }
+  
+  .modal-message {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: clamp(1.15rem, 3.5vw, 1.4rem);
+    font-weight: 600;
+    line-height: 1.5;
+    color: #3a2430;
+  }
+  
+  .modal-close {
+    margin-top: 1.5rem;
+    border: none;
+    border-radius: 999px;
+    padding: 0.7rem 1.4rem;
+    background: linear-gradient(135deg, var(--heart), var(--heart-deep));
+    color: white;
+    font-family: var(--font-body);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(242, 85, 154, 0.35);
+  }
+  
+  .modal-close:hover,
+  .modal-close:focus-visible {
+    filter: brightness(1.05);
+    outline: none;
+  }
+  
+  /* =========================================
+     MOBILE
+     ========================================= */
+  @media (max-width: 700px) {
+    .branch-1 {
+      border-width: 0 80px 100px 80px;
+    }
+  
+    .branch-2 {
+      border-width: 0 125px 125px 125px;
+    }
+  
+    .branch-3 {
+      border-width: 0 175px 145px 175px;
+    }
+  
+    .branch-4 {
+      border-width: 0 230px 165px 230px;
+    }
+  
+    .trunk {
+      width: 48px;
+      height: 68px;
+    }
+  
+    .heart {
+      width: 64px;
+      height: 64px;
+    }
+  
+    .heart::before,
+    .heart::after {
+      width: 64px;
+      height: 64px;
+    }
+  
+    .heart::before {
+      top: -32px;
+    }
+  
+    .heart::after {
+      left: 32px;
+    }
+  
+    .ornament {
+      width: 20px;
+      height: 20px;
+    }
+  
+    .envelope {
+      width: 62px;
+      height: 48px;
+    }
+  
+    .envelope-flap {
+      border-width: 0 31px 20px 31px;
+    }
+  
+    .envelope-label {
+      width: 20px;
+      height: 20px;
+      font-size: 0.75rem;
+      bottom: 6px;
+    }
+  
+    .envelope-body {
+      inset: 14px 0 0;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .branch-1 {
+      border-width: 0 58px 78px 58px;
+    }
+  
+    .branch-2 {
+      border-width: 0 95px 100px 95px;
+    }
+  
+    .branch-3 {
+      border-width: 0 135px 115px 135px;
+    }
+  
+    .branch-4 {
+      border-width: 0 175px 130px 175px;
+    }
+  
+    .trunk {
+      width: 40px;
+      height: 56px;
+    }
+  
+    .tree-base {
+      width: 200px;
+    }
+  
+    .ornament {
+      width: 16px;
+      height: 16px;
+    }
+  
+    .envelope {
+      width: 52px;
+      height: 40px;
+    }
+  
+    .envelope-flap {
+      border-width: 0 26px 16px 26px;
+    }
+  
+    .envelope-label {
+      width: 18px;
+      height: 18px;
+      font-size: 0.7rem;
+      bottom: 5px;
+    }
+  
+    .envelope-body {
+      inset: 12px 0 0;
+    }
+  }
+  
